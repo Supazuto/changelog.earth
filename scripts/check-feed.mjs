@@ -12,11 +12,13 @@ const article = {
 };
 const originalFetch = globalThis.fetch;
 const originalVercel = process.env.VERCEL;
+const originalArchiveUrl = process.env.ARCHIVE_URL;
 let archive = [article, {...article,url:'https://example.org/excluded',originalTitle:'Excluded story',worldwide:false}];
 const parser = new XMLParser({ignoreAttributes:false,parseTagValue:false,isArray:name=>name==='item'});
 try {
+ process.env.ARCHIVE_URL = 'https://example.org/thailand-editions.json';
  globalThis.fetch = async url => {
-  assert.equal(String(url),'https://raw.githubusercontent.com/byalex33/changelog.earth/main/data/editions.json','RSS must not call AI or upstream news feeds');
+  assert.equal(String(url),process.env.ARCHIVE_URL,'RSS must use only the configured archive');
   return Response.json(archive);
  };
  const response = await GET();
@@ -33,8 +35,10 @@ try {
  assert.equal(item.link,article.url);
  assert.equal(item.guid['#text'],article.url);
  assert.equal(item.pubDate,'Thu, 01 Jan 2099 12:30:00 GMT');
- assert.ok(item.description.includes('&lt;script&gt;'));
- assert.ok(!item.description.includes('<script>'));
+ assert.ok(item.description.includes(article.note));
+ assert.ok(item.description.includes('Source:'));
+ assert.ok(!item.description.includes(article.originalTitle));
+ assert.ok(!item.description.includes('script'));
  archive = [{...article,title:'Corrected title',titleRevision:2}];
  const revised = parser.parse(await (await GET()).text()).rss.channel.item[0];
  assert.equal(revised.title,'[Added] Corrected title');
@@ -46,5 +50,7 @@ try {
  globalThis.fetch = originalFetch;
  if (originalVercel === undefined) delete process.env.VERCEL;
  else process.env.VERCEL = originalVercel;
+ if (originalArchiveUrl === undefined) delete process.env.ARCHIVE_URL;
+ else process.env.ARCHIVE_URL = originalArchiveUrl;
 }
 console.log('RSS XML, published-only stories, escaping, stable IDs and outage safety pass.');

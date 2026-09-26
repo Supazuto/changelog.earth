@@ -1,23 +1,24 @@
 <div align="center">
 
-# changelog.earth
+# Thailand Changelog
 
-### Your planet. The release notes.
+### Patch notes for Thailand.
 
-New species. Balance changes. Unresolved bugs.<br>
-A few good things on Earth, one patch at a time.
+Important changes in Thailand, written as concise release notes and grounded in reporting and primary sources.
+
+> **Phase 1B:** a deliberately small two-source pilot combines one official source with one independent newsroom. This project is based on [changelog.earth](https://github.com/byalex33/changelog.earth) by [byalex33](https://github.com/byalex33) and preserves the upstream MIT license and notices.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-85d6a1?style=flat-square)](LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-22.13%2B-85d6a1?style=flat-square)](#run-locally)
 [![React](https://img.shields.io/badge/React-19-80b9f3?style=flat-square)](package.json)
 
-[Live site](https://www.changelog.earth) · [Run locally](#run-locally) · [How it works](#how-it-works) · [Contribute](#contributing)
+[Upstream live site](https://www.changelog.earth) · [Run locally](#run-locally) · [How it works](#how-it-works) · [Contribute](#contributing)
 
 </div>
 
 ![changelog.earth with a rotating ASCII planet and dated news panels](docs/preview.png)
 
-## An unofficial changelog for Earth
+## Current Thailand pilot
 
 What if the news read like a game's patch notes?
 
@@ -27,9 +28,9 @@ What if the news read like a game's patch notes?
 ~ Airport map rework underway
 ```
 
-changelog.earth collects recent reporting and turns selected headlines into short planetary updates. Open a story's info button for the original headline, publisher summary and source link. The examples above illustrate the editorial style; the feed changes as new stories arrive.
+Thailand Changelog currently reads official Department of Rail Transport updates and independent reporting from THE STANDARD, then turns eligible items into concise Thai patch notes. Open a story's info button for publisher attribution and the canonical source link.
 
-- **Daily editions.** Aim for 3–6 worthwhile stories per publication day, prioritising discoveries, conservation wins and useful progress. Quiet days can have fewer.
+- **Small source boundary.** Phase 1B intentionally uses exactly two allowlisted feeds; broader source expansion remains deferred.
 - **Reporting you can trace.** Original links, publishers and dates stay attached to every update.
 - **Follow via RSS.** Subscribe at `/feed.xml` for the latest 100 published patch notes, with source links and stable IDs. The feed refreshes on the same 15-minute schedule as the homepage and never generates AI drafts.
 - **A living terminal.** A rotating ASCII Earth, dated panels and compact source stacks.
@@ -41,7 +42,7 @@ changelog.earth collects recent reporting and turns selected headlines into shor
 Requires **Node.js 22.13 or newer** and npm. Windows, macOS and Linux are supported.
 
 ```sh
-git clone https://github.com/byalex33/changelog.earth.git
+git clone https://github.com/Supazuto/changelog.earth.git
 cd changelog.earth
 npm ci
 ```
@@ -63,13 +64,15 @@ Open **http://localhost:5173**. Without a Groq key, the app serves the saved arc
 
 Set `AI_GATEWAY_API_KEY` in `.env.local` and in the Vercel project's server environment to enable Jev. Without it, collection uses Groq alone. Check [Gateway pricing](https://vercel.com/ai-gateway/models/jev) and your account budget before enabling it; this integration does not enforce a spending cap.
 
-Collection also requires `ARCHIVE_SECRET`. Generate a random token with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"` and set the same value in the hosting environment and the repository's GitHub Actions secret named `ARCHIVE_SECRET`. For local collection, add it to `.env.local`. Never use a `NEXT_PUBLIC_` variable for this token. Missing or incorrect bearer tokens receive HTTP 401 before any feed or AI calls; public saved editions remain accessible.
+Collection requires both `EDITION_URL` and `ARCHIVE_SECRET`; neither has an upstream fallback. Generate a random token with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"` and set the same value in the hosting environment and the repository's GitHub Actions secret named `ARCHIVE_SECRET`. Set `EDITION_URL` to the deployed Thailand Changelog `/api/news` route, or to `http://localhost:5173/api/news` for local collection. The GitHub Actions workflow is manual-only and reads the endpoint from the repository variable named `EDITION_URL`. Never use a `NEXT_PUBLIC_` variable for the token. Missing configuration fails before collection; missing or incorrect bearer tokens receive HTTP 401 before any feed or AI calls.
+
+Normal local reads use the bundled `data/thailand-editions.json` archive without a network request. Deployments that need remote archive refreshes can set `ARCHIVE_URL` to this fork's raw Thailand archive URL. A configured remote failure preserves the previous Vercel page; leaving it blank keeps the bundled archive.
 
 ## How it works
 
 ```mermaid
 flowchart LR
-    A[Twice-daily archive job] --> B[RSS, GDELT and Spaceflight News]
+    A[Manual archive job] --> B[Allowlisted Thailand RSS]
     B --> C[Validate and deduplicate]
     C --> D[Groq selects stories and writes titles]
     D --> E[Jev checks when configured]
@@ -77,9 +80,9 @@ flowchart LR
     F --> G[Homepage, API and RSS]
 ```
 
-The **Archive daily editions** GitHub Actions workflow collects stories at 00:23 and 12:23 UTC. It requests drafts from `/api/news?archive`, then commits them to [`data/editions.json`](data/editions.json). Normal homepage, API and RSS requests read saved editions without calling feeds or AI. Failed collection leaves published stories intact.
+The **Archive daily editions** GitHub Actions workflow runs only when manually dispatched with `EDITION_URL` and `ARCHIVE_SECRET` configured. It requests drafts from `/api/news?archive`, then commits them to [`data/thailand-editions.json`](data/thailand-editions.json). Normal homepage, API and RSS requests read saved editions without calling feeds or AI. The original [`data/editions.json`](data/editions.json) remains as untouched upstream history.
 
-Groq assesses headlines for worldwide relevance and writes game-style patch titles. Jev checks eligibility and title accuracy when configured. Original source links, dates and publisher summaries remain attached. Generated labels can be wrong, so the linked reporting remains the reference. GDELT dates indicate indexing time rather than publication time.
+Groq assesses Thailand relevance and writes neutral Thai patch titles from the original headline plus a bounded source excerpt. The excerpt is discarded after generation and is neither archived nor displayed. A deterministic gate rejects titles that lose relevant proposal, uncertainty, allegation, attribution or investigation wording, add unsupported numbers, omit the source subject, or are not Thai. Jev provides a second eligibility and faithfulness review when configured. Original source links, dates, publisher attribution and internal provenance remain attached; the linked source remains authoritative.
 
 On Vercel, Next.js serves the homepage as cached HTML and regenerates it on visits after 15 minutes. Failed or empty regeneration keeps the previous page; an initial build without a valid edition fails. Local development renders on demand, so use a production build to measure caching.
 
@@ -104,7 +107,7 @@ Run `npm run lint` for ESLint. The [contribution guide](CONTRIBUTING.md#check-yo
 
 ## Deploy to Vercel
 
-Import this GitHub repository in Vercel. The included `vercel.json` selects Next.js, installs with `npm ci`, and builds with `next build --webpack`. Add `GROQ_API_KEY` as a server-side environment variable, optionally set `GROQ_MODEL`, and set `AI_GATEWAY_API_KEY` to enable Jev, then deploy. The news function allows up to 120 seconds for upstream fetches, generation and review.
+Import this GitHub repository in Vercel. The included `vercel.json` selects Next.js, installs with `npm ci`, and builds with `next build --webpack`. Add `GROQ_API_KEY` as a server-side environment variable, optionally set `GROQ_MODEL`, and set `AI_GATEWAY_API_KEY` to enable Jev. Set `ARCHIVE_URL` only when the deployment should refresh from this fork's raw `data/thailand-editions.json` between deployments. The news function allows up to 120 seconds for feed fetches, generation and review.
 
 For analytics, create a website in [Tracwell](https://tracwell.app/docs/browser-sdk), use its **private** collection mode, and add the production domain to its allowed domains. Set `NEXT_PUBLIC_TRACWELL_PROJECT_KEY` to the public browser project key before building. No analytics script is loaded when this value is absent. Never use a Tracwell server key in this variable.
 

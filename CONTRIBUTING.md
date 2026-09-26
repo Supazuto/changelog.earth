@@ -1,14 +1,14 @@
-# Contributing to changelog.earth
+# Contributing to Thailand Changelog
 
 Bug fixes, documentation improvements, accessibility fixes and feed suggestions are welcome. Please follow our [code of conduct](CODE_OF_CONDUCT.md) when taking part.
 
 ## Before you start
 
-Search [existing issues](https://github.com/byalex33/changelog.earth/issues) and pull requests before opening a new one. Discuss larger changes in an issue before spending time on implementation. Small fixes can go straight to a pull request.
+Search [existing issues](https://github.com/Supazuto/changelog.earth/issues) and pull requests before opening a new one. Discuss larger changes in an issue before spending time on implementation. Small fixes can go straight to a pull request.
 
 For bugs, include steps to reproduce, what you expected, what happened, and your browser or Node.js version. Remove credentials and personal information from logs and screenshots.
 
-For feed suggestions, include the feed URL, its publisher and examples of reporting that fits the project's worldwide focus on discoveries and useful progress.
+For feed suggestions, include the publisher's official feed documentation, the feed URL, and examples of meaningful Thailand state changes. Do not propose an HTML scraper when a stable structured source is unavailable.
 
 ## Run locally
 
@@ -28,7 +28,7 @@ Create a branch for your change and follow the patterns in the files you edit. B
 - Keep saved editions available when upstream services fail. Normal page and feed reads must not generate AI drafts.
 - Make UI changes work on small screens, with keyboard navigation and with reduced motion.
 - Update documentation when behaviour or setup changes.
-- Avoid incidental changes to `data/editions.json`. Explain any intentional archive correction in the pull request.
+- Avoid incidental changes to `data/thailand-editions.json`. `data/editions.json` is retained as historical upstream data.
 
 ## Check your changes
 
@@ -38,6 +38,7 @@ Run `npm run lint` for code changes and the checks relevant to your change:
 | --- | --- |
 | News sources and parsing | `node scripts/check-news.mjs` |
 | Story selection and editorial rules | `node scripts/check-changelog.mjs`, `node scripts/check-collection.mjs` |
+| Thailand vertical slice and enrichment fixture | `node scripts/check-thailand.mjs`, `node scripts/check-thailand-review.mjs`, `node scripts/check-thailand-enrichment.mjs` |
 | Archive and publication | `node scripts/check-archive.mjs`, `node scripts/check-publication.mjs` |
 | Collection authentication | `node scripts/check-archive-auth.mjs` |
 | Jev reviews | `node scripts/check-jev.mjs` |

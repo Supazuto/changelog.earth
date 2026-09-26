@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { mergeEditions, validateArchive } from '../lib/edition-archive.mjs';
 
 
-const story = (id,day='2026-09-19') => ({title:`Forest restored ${id}`,originalTitle:`Community restores forest ${id}`,note:'A community restored a forest.',url:`https://example.org/${id}`,date:day,provider:'Example',publisher:'Example',category:'Positive news',kind:'Changed'});
+const story = (id,day='2026-09-19') => ({title:`กรมราง รายงาน โครงการ ${id}`,originalTitle:`กรมราง รายงาน โครงการ ${id}`,note:'รายละเอียดจากหน่วยงาน',url:`https://example.org/${id}`,date:day,provider:'Example',publisher:'Example',category:'Transport',kind:'Changed'});
 const previous=[story(1,'2026-08-01'),story(2)];
 const added=[story(2),{...story(3),originalTitle:story(2).originalTitle},...Array.from({length:8},(_,i)=>story(i+4))];
 const merged=mergeEditions(previous,added);
@@ -24,7 +24,7 @@ const {getChangelog:generate}=await import('../lib/changelog.mjs?archive-additio
 const fuller=await generate(news,{archive:previous,apiKey:'test',fetcher:async(_,options)=>{
  const input=JSON.parse(JSON.parse(options.body).messages[1].content);
  assert.ok(input.every(a=>a.headline!==previous[1].originalTitle));
- const entries=input.map(a=>({sourceId:a.sourceId,title:a.headline,kind:'Updated',worldwide:true,scopeReason:'A global discovery'}));
+ const entries=input.map(a=>({sourceId:a.sourceId,title:a.headline,kind:'Updated',eligible:true,eligibilityReason:'Thailand public update'}));
  return Response.json({choices:[{finish_reason:'stop',message:{content:JSON.stringify({entries})}}]});
 }});
 assert.equal(fuller.articles.filter(a=>a.date==='2026-09-19').length,5);
@@ -33,5 +33,5 @@ assert.deepEqual(fuller.articles.find(a=>a.url===previous[1].url),previous[1]);
 assert.equal(fuller.articles.length,12);
 console.log('Daily limits, multi-day selection, duplicate prevention, idempotent archives and cold-outage retention pass.');
 const excludedDay=Array.from({length:6},(_,i)=>({...story(100+i),worldwide:false}));
-assert.equal(mergeEditions(excludedDay,[story(200)]).length,7,'Excluded local stories must not consume worldwide daily slots');
+assert.equal(mergeEditions(excludedDay,[story(200)]).length,7,'Excluded stories must not consume Thailand daily slots');
 assert.throws(()=>validateArchive([{...story(300),worldwide:'yes'}]));

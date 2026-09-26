@@ -1,0 +1,29 @@
+{
+  "candidate": {
+    "sourceId": "standard",
+    "publisher": "THE STANDARD",
+    "headline": "ตลาดที่อยู่อาศัยเกิน 7.5 ล้านบาท ยอดโอน ‘หดหนัก’ ในกรุงเทพฯ-ปริมณฑล ส่งสัญญาณกำลังซื้อตลาดบนแผ่ว",
+    "shortContext": "ผู้ประกอบการบริษัทอสังหาฯ แตะเบรก เน้นระบายสต็อก ฉุดอุป […]",
+    "publishedAt": "2026-09-24",
+    "url": "https://thestandard.co/high-end-property-transfers-decline-bangkok/"
+  },
+  "supportingSources": [
+    {
+      "sourceId": "reic",
+      "publisher": "ศูนย์ข้อมูลอสังหาริมทรัพย์ ธนาคารอาคารสงเคราะห์",
+      "role": "primary_statistics",
+      "url": "https://www.reic.or.th/Upload/2026-09-24-reic-press-release-bkk-housing-market-q2-h1_16203_1790232157_50818.pdf",
+      "attributionRequired": true
+    }
+  ],
+  "facts": [
+    { "field": "geography", "value": "กรุงเทพฯ-ปริมณฑล", "sourceId": "reic", "page": 1 },
+    { "field": "period", "value": "ครึ่งแรกปี 2569", "sourceId": "reic", "page": 1 },
+    { "field": "comparison", "value": "ช่วงเดียวกันของปีก่อน (YoY)", "sourceId": "reic", "page": 10 },
+    { "field": "priceBand", "operator": ">", "amount": 7.5, "unit": "million_thb", "sourceId": "reic", "page": 10 },
+    { "field": "transferUnits", "segment": "over_7_5m", "previous": 5028, "current": 4422, "changePercent": -12.1, "sourceId": "reic", "page": 10 },
+    { "field": "transferValue", "segment": "over_7_5m", "previous": 83502, "current": 73728, "unit": "million_thb", "changePercent": -11.7, "sourceId": "reic", "page": 11 },
+    { "field": "overallTransferUnits", "segment": "all_price_bands", "changePercent": 20.8, "sourceId": "reic", "page": 10 },
+    { "field": "overallTransferValue", "segment": "all_price_bands", "changePercent": 7.0, "sourceId": "reic", "page": 11 }
+  ]
+}

@@ -1,47 +1,35 @@
 # Collection and publication
 
-The site serves saved editions from [`data/editions.json`](../data/editions.json). Collection and publication happen separately from normal page, API and RSS requests.
+The public app serves saved Thailand editions from [`data/thailand-editions.json`](../data/thailand-editions.json). The original [`data/editions.json`](../data/editions.json) remains as historical upstream data and is not read or modified by the Thailand path.
 
 ## Collecting stories
 
-The [archive workflow](../.github/workflows/archive-editions.yml) runs at 00:23 and 12:23 UTC and can also run manually. It calls the live API with the `archive` query parameter and an `Authorization: Bearer` header, validates the response and commits additions. Configure the same random `ARCHIVE_SECRET` in the hosting environment and GitHub Actions repository secrets before enabling collection. Missing or incorrect credentials return HTTP 401 before archive loading, feed requests or AI calls. GitHub can delay scheduled runs; failures appear in Actions. AI credentials remain on the deployed server.
+Phase 1B has exactly two allowlisted sources in [`lib/rss-feeds.mjs`](../lib/rss-feeds.mjs): the Department of Rail Transport public-relations RSS feed as an official source and THE STANDARD news RSS feed as an independent reporting source. The conceptual roles are intentionally not a persisted taxonomy yet.
 
-The collector combines [RSS feeds](../lib/rss-feeds.mjs), GDELT and Spaceflight News. It considers stories from the last seven days. In-memory source caches refresh after 15 minutes and can reuse fetched stories for up to 24 hours during outages. Individual feed requests time out after eight seconds. These caches and request coalescing are per server instance, not global rate or spending limits.
+[`lib/news.mjs`](../lib/news.mjs) fetches only that list, accepts items from the last seven days, validates HTTP(S) links and publication dates, removes tracking parameters, and deduplicates normalised URLs and headlines. Feed results refresh after 15 minutes and may be reused for up to 24 hours during an outage.
 
-Energy, environment and health coverage includes pv magazine, CleanTechnica, Yale Environment 360, Carbon Brief and a dedicated UN News health feed. These join the existing science, space, technology and positive-news sources under the same editorial policy.
+No HTML scraper or additional publisher is part of this phase. Source content is limited to the headline, a bounded plain-text excerpt, publisher, publication date and canonical URL. The excerpt is used only as untrusted generation context and is removed before archive persistence. Public story details show our patch wording, attribution and the source link, not publisher summaries or article bodies.
 
-The collector also checks Science News, Medical Xpress, MIT research, the Guardian's science and environment feeds, and ScienceDaily's health and earth/climate feeds. There are 40 inputs in total. Topic feeds share their publisher's candidate-selection turn, and overlapping stories are deduplicated before review.
+The [archive workflow](../.github/workflows/archive-editions.yml) is manual-only. It calls the explicitly configured `EDITION_URL` with an `Authorization: Bearer` header. `EDITION_URL` and `ARCHIVE_SECRET` are required; missing or invalid configuration fails before any source or AI call. A successful run writes only `data/thailand-editions.json`.
 
-For a local collection run, set `EDITION_URL=http://localhost:5173/api/news` and put `ARCHIVE_SECRET` in `.env.local`, then run `node --env-file=.env.local scripts/archive-editions.mjs`. The script adds the archive query parameter and bearer header, refuses to run without the secret, and rejects redirects. This command can use AI credits and writes to the local archive.
+For a local collection run, set `EDITION_URL=http://localhost:5173/api/news`, `ARCHIVE_SECRET` and `GROQ_API_KEY` in `.env.local`, then run `node --env-file=.env.local scripts/archive-editions.mjs`. This can use AI credits and modify the Thailand archive; routine development uses mocked responses instead.
 
 ## Editorial rules
 
-[`lib/editorial-policy.mjs`](../lib/editorial-policy.mjs) defines the shared policy. Stories need significance beyond a local audience, regardless of publisher or country. The policy excludes politics, war, crime, lawsuits, sports disputes and outrage stories. Plans, prototypes and preliminary research must retain their uncertainty.
+[`lib/editorial-policy.mjs`](../lib/editorial-policy.mjs) defines Thailand relevance. Meaningful decisions, developments, findings, disruptions, resolutions and official updates can qualify, including factual political events and locally significant public changes. Routine crime, celebrity gossip, engagement bait, isolated personal incidents, lifestyle pieces, opinion, listicles, advertorials and unrelated foreign stories are excluded.
 
-Both Groq and Jev receive explicit guidance that research can qualify before global deployment or a finished product exists. A study's location or experimental limits alone do not make it local-interest news. The headline must still establish broader relevance, and titles must retain those limits. Saved editorial decisions are retained; this guidance applies to newly reviewed stories.
+Groq normally receives up to 24 candidates in one pass. The Phase 1B live evaluation must explicitly reduce this to a few inspected candidates before making its single call. Each input contains the original headline, a source excerpt of at most 600 characters and publisher attribution. Groq returns an eligibility decision, patch kind and concise Thai title.
 
-Each collection run sends up to 24 new headlines to Groq in one pass for eligibility and patch titles. Requests omit article summaries and archive history, use low reasoning effort and cap output at 3,000 tokens. Validated feed data supplies source URLs and dates; publisher text supplies story details. Groq retries once when `Retry-After` is at most 60 seconds, within a shared 70-second deadline. Successful responses log token usage.
+The persisted `worldwide` boolean is temporarily retained as the eligibility field for archive compatibility. New code treats it only as publishability; a future event/publication status should replace it after Phase 2 requirements are known.
 
-Candidate selection keeps the newest days first and alternates publishers within each day, taking each publisher's newest story before its next. Multiple feeds from one publisher share a turn. This prevents a busy feed from taking the entire candidate budget. Accepted candidates fill daily slots in that order; labels have no quota. Observational discoveries use Unlocked, while demonstrated reductions in harm or resource costs can use Nerfed, including research with its experimental limits stated. Proposals and projections must not become achieved reductions.
+Before publication, [`lib/patch-titles.mjs`](../lib/patch-titles.mjs) rejects eligible output that is not Thai, loses proposal, uncertainty, allegation or investigation wording, changes a numeric threshold, drops a material reporting period, adds unsupported intensity or numbers, or fails to retain a source subject. This is a conservative Phase 1B gate, not claim-level verification. If `AI_GATEWAY_API_KEY` is configured, Jev also checks Thailand eligibility and faithfulness; both scores must reach 0.8.
 
-When `AI_GATEWAY_API_KEY` is configured, Jev reviews Groq-accepted candidates for worldwide relevance and title accuracy. It uses Vercel AI Gateway's evaluation API with `typesafe-ai/jev`, batches of at most 24 candidates and a shared 20-second deadline. Both probabilities must reach 0.8, an initial threshold that has not been calibrated against the archive. Jev can reject candidates but cannot promote a Groq rejection.
-
-Malformed responses, rate limits and timeouts fail collection. A completed run with no eligible new stories is reported separately. Existing published stories are not retroactively reviewed by Jev.
-
-## Saved editions
-
-The archive retains stories by their source date, with up to six eligible stories per day. New selections fill open places without replacing earlier entries. Exact source URLs and normalised original headlines are deduplicated before generation. A collection date does not change a story's source date. GDELT dates represent indexing time.
-
-Accepted and rejected decisions remain in the archive to avoid repeat reviews. Excluded stories do not consume daily publication slots or appear in the public feed. There is no automatic expiry of archived days.
-
-Only stories with the current title-style version and an eligible `worldwide` assessment appear publicly. Style changes require an archive review before publication. Title corrections carry revision numbers so an older cached copy cannot undo them. Jev scores, when present, remain in each story's `jev` field through archive corrections.
+Candidate selection keeps newer days first and alternates publishers within a day. The archive retains at most six eligible entries per source day, preserves rejected decisions to avoid repeat AI calls, and keeps source URLs, publishers, original headlines and dates. Publisher excerpts are not persisted.
 
 ## Serving readers
 
-[`lib/published-changelog.mjs`](../lib/published-changelog.mjs) reads the public GitHub archive with a 15-minute cache. Local development can fall back to the bundled archive. On Vercel, a failed remote read fails regeneration so Next.js keeps the previously published page.
+[`lib/published-changelog.mjs`](../lib/published-changelog.mjs) reads the bundled Thailand archive without a network request. `ARCHIVE_URL` is optional and, when set, must be an HTTP(S) URL for this fork's remote `data/thailand-editions.json`. A configured remote failure on Vercel fails regeneration so the previous page remains available; local development retains the bundled archive.
 
-The homepage uses 15-minute incremental static regeneration. It contains patch notes before JavaScript loads. An empty initial edition fails the build; empty or failed regeneration preserves the previous page. Builds and normal regeneration never generate AI drafts.
+Normal homepage, API and RSS reads never fetch feeds or generate AI drafts. Only authenticated archive requests invoke collection. The homepage retains 15-minute incremental static regeneration and RSS retains stable source URLs as item IDs.
 
-The public news API caches nonempty saved editions in Vercel's CDN for one minute. Draft responses and empty editions are not cached there. RSS includes the latest 100 published entries, with stable IDs and source links, and uses a 15-minute refresh interval.
-
-See the [contribution guide](../CONTRIBUTING.md#check-your-changes) for checks covering these behaviours.
+See the [contribution guide](../CONTRIBUTING.md#check-your-changes) for deterministic checks.

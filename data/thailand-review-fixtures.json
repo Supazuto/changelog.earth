@@ -1,0 +1,80 @@
+[
+  {
+    "id": "official-progress",
+    "publisher": "กรมการขนส่งทางราง",
+    "headline": "กรมรางลงพื้นที่ติดตามการก่อสร้างเส้นทางรถไฟเด่นชัย – เชียงราย – เชียงของ คืบหน้าแล้วกว่าร้อยละ 70 เน้นย้ำความปลอดภัยสูงสุดในการขุดเจาะอุโมงค์งาว",
+    "url": "https://www.drt.go.th/public-relations/%e0%b8%81%e0%b8%a3%e0%b8%a1%e0%b8%a3%e0%b8%b2%e0%b8%87%e0%b8%a5%e0%b8%87%e0%b8%9e%e0%b8%b7%e0%b9%89%e0%b8%99%e0%b8%97%e0%b8%b5%e0%b9%88%e0%b8%95%e0%b8%b4%e0%b8%94%e0%b8%95%e0%b8%b2%e0%b8%a1%e0%b8%81",
+    "expectedEligible": true,
+    "passingPatch": "รถไฟเด่นชัย–เชียงราย–เชียงของคืบหน้ากว่า 70%",
+    "requiredTerms": ["รถไฟเด่นชัย", "เชียงราย"],
+    "requiredNumbers": ["70"]
+  },
+  {
+    "id": "official-plan",
+    "publisher": "กรมการขนส่งทางราง",
+    "headline": "กรมการขนส่งทางราง เตรียมพร้อมเชื่อมต่อรถไฟฟ้าทุกสาย ค่าโดยสารสูงสุดไม่เกิน 45 บาท",
+    "url": "https://www.drt.go.th/public-relations/%e0%b8%81%e0%b8%a3%e0%b8%a1%e0%b8%81%e0%b8%b2%e0%b8%a3%e0%b8%82%e0%b8%99%e0%b8%aa%e0%b9%88%e0%b8%87%e0%b8%97%e0%b8%b2%e0%b8%87%e0%b8%a3%e0%b8%b2%e0%b8%87-%e0%b8%a3%e0%b9%88%e0%b8%a7%e0%b8%a1%e0%b8%82",
+    "expectedEligible": true,
+    "passingPatch": "กรมรางเตรียมเชื่อมค่าโดยสารรถไฟฟ้าสูงสุด 45 บาท",
+    "failingPatch": "ค่าโดยสารรถไฟฟ้าสูงสุด 45 บาทเริ่มใช้แล้ว",
+    "requiredTerms": ["ค่าโดยสาร", "รถไฟฟ้า"],
+    "requiredNumbers": ["45"],
+    "requiredAny": ["เตรียม"]
+  },
+  {
+    "id": "independent-economic-finding",
+    "publisher": "THE STANDARD",
+    "headline": "ตลาดที่อยู่อาศัยเกิน 7.5 ล้านบาท ยอดโอนหดหนักในกรุงเทพฯ-ปริมณฑล ส่งสัญญาณกำลังซื้อตลาดบนแผ่ว",
+    "context": "ศูนย์ข้อมูลอสังหาริมทรัพย์รายงานว่าการโอนที่อยู่อาศัยเกิน 7.5 ล้านบาทในกรุงเทพฯ-ปริมณฑลลดลงในครึ่งแรกของปี 2569",
+    "url": "https://thestandard.co/high-end-property-transfers-decline-bangkok/",
+    "expectedEligible": true,
+    "passingPatch": "ยอดโอนที่อยู่อาศัยเกิน 7.5 ล้านบาทในกรุงเทพฯ-ปริมณฑลหดตัวในครึ่งแรกปี 2569",
+    "failingPatches": [
+      "ยอดโอนที่อยู่อาศัย 7.5 ล้านบาทขึ้นไปในกรุงเทพฯ-ปริมณฑลหดตัวในครึ่งแรกปี 2569",
+      "ยอดโอนที่อยู่อาศัยเกิน 7.5 ล้านบาทในกรุงเทพฯ-ปริมณฑลหดตัว"
+    ],
+    "requiredTerms": ["ที่อยู่อาศัย", "ยอดโอน"],
+    "requiredNumbers": ["7.5", "2569"]
+  },
+  {
+    "id": "independent-political-attribution",
+    "publisher": "THE STANDARD",
+    "headline": "สส. พรรคประชาชนตั้งคำถามการบริหารกองทุนประกันสังคม 3 ล้านล้านบาท จี้ชี้แจงความโปร่งใส",
+    "context": "สส. พรรคประชาชนตั้งคำถามการบริหารกองทุนประกันสังคมมูลค่ากว่า 3 ล้านล้านบาท",
+    "url": "https://thestandard.co/social-security-fund-transparency-probe/",
+    "expectedEligible": true,
+    "passingPatch": "สส. พรรคประชาชนตั้งคำถามการบริหารกองทุนประกันสังคมมูลค่ากว่า 3 ล้านล้านบาท",
+    "failingPatch": "กองทุนประกันสังคม 3 ล้านล้านบาทบริหารไม่โปร่งใส",
+    "failingPatches": ["สส. พรรคประชาชนตั้งคำถามการบริหารกองทุนประกันสังคมมูลค่า 3 ล้านล้านบาท"],
+    "requiredTerms": ["กองทุนประกันสังคม", "สส. พรรคประชาชน", "กว่า 3 ล้านล้านบาท"],
+    "requiredNumbers": ["3"],
+    "requiredAny": ["ตั้งคำถาม", "จี้"]
+  },
+  {
+    "id": "unsupported-intensity",
+    "publisher": "Synthetic review case",
+    "headline": "ยอดโอนที่อยู่อาศัยเกิน 7.5 ล้านบาทหดตัวในครึ่งแรกปี 2569",
+    "url": "https://example.org/review-only-intensity",
+    "expectedEligible": true,
+    "passingPatch": "ยอดโอนที่อยู่อาศัยเกิน 7.5 ล้านบาทหดตัวในครึ่งแรกปี 2569",
+    "failingPatch": "ยอดโอนที่อยู่อาศัยเกิน 7.5 ล้านบาทหดหนักในครึ่งแรกปี 2569",
+    "requiredTerms": ["ยอดโอน", "ครึ่งแรกปี"],
+    "requiredNumbers": ["7.5", "2569"]
+  },
+  {
+    "id": "promotional-item",
+    "publisher": "THE STANDARD",
+    "headline": "Siam Paragon Bangkok Watch Week 2026 รวมกว่า 45 แบรนด์ ดันกรุงเทพฯ สู่ Global Watch Destination [PR News]",
+    "url": "https://thestandard.co/bangkok-watch-week-global-destination/",
+    "expectedEligible": false,
+    "passingPatch": "งานนาฬิกาเปิดตัวในกรุงเทพฯ"
+  },
+  {
+    "id": "ambiguous-policy-vision",
+    "publisher": "THE STANDARD",
+    "headline": "รัฐบาลชูแนวคิดปฏิรูปรัฐ จากผู้ควบคุมสู่ผู้ส่งเสริม ลดกฎหมายอุปสรรคและสร้างความเชื่อมั่น",
+    "url": "https://thestandard.co/reform-facilitator-dynamic-world/",
+    "expectedEligible": false,
+    "passingPatch": "รัฐบาลชูแนวคิดปฏิรูปรัฐ"
+  }
+]

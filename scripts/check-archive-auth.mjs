@@ -10,7 +10,7 @@ const source = await readFile(new URL('../app/api/news/route.ts',import.meta.url
 const { GET } = await import(asModule(stripTypeScriptTypes(source)
  .replace('@/lib/published-changelog.mjs',publisherUrl)
  .replace('@/lib/changelog.mjs',new URL('../lib/changelog.mjs',import.meta.url).href)));
-const savedSecret = process.env.ARCHIVE_SECRET, savedFetch = globalThis.fetch;
+const savedSecret = process.env.ARCHIVE_SECRET, savedEditionUrl = process.env.EDITION_URL, savedFetch = globalThis.fetch;
 const secret = 'collector-test-secret';
 const request = (query,authorization) => new Request(`https://example.org/api/news${query}`,{headers:authorization ? {Authorization:authorization} : {}});
 try {
@@ -40,7 +40,7 @@ try {
  assert.equal(published.headers.get('cache-control'),'public, max-age=0, must-revalidate');
  assert.deepEqual(calls,[{draft:true},{draft:false}],'Published reads must remain public without collection credentials');
 
- const archive = new URL('../data/editions.json',import.meta.url);
+ const archive = new URL('../data/thailand-editions.json',import.meta.url);
  const before = await readFile(archive,'utf8');
  let requests = 0;
  globalThis.fetch = async (url,options) => {
@@ -53,12 +53,25 @@ try {
  await assert.rejects(import('./archive-editions.mjs?missing-secret'),/ARCHIVE_SECRET must be configured/);
  assert.equal(requests,0,'Collector must fail before making a request when its secret is missing');
  process.env.ARCHIVE_SECRET = secret;
+ delete process.env.EDITION_URL;
+ await assert.rejects(import('./archive-editions.mjs?missing-endpoint'),/EDITION_URL must be configured/);
+ assert.equal(requests,0,'Collector must not fall back to an upstream endpoint');
+ process.env.EDITION_URL = 'file:///tmp/news';
+ await assert.rejects(import('./archive-editions.mjs?invalid-endpoint'),/valid HTTP\(S\) URL/);
+ assert.equal(requests,0,'Invalid collector endpoints must not be requested');
+ process.env.EDITION_URL = 'https://example.org/api/news';
  await assert.rejects(import('./archive-editions.mjs?denied'),/Edition HTTP 401/);
  assert.equal(requests,1);
  assert.equal(await readFile(archive,'utf8'),before,'Authentication failures must not modify the archive');
+ const workflow = await readFile(new URL('../.github/workflows/archive-editions.yml',import.meta.url),'utf8');
+ assert.match(workflow,/workflow_dispatch:/);
+ assert.doesNotMatch(workflow,/^\s+schedule:/m,'Collection must remain manual-only during fork isolation');
+ assert.match(workflow,/EDITION_URL:\s*\$\{\{ vars\.EDITION_URL \}\}/,'The manual workflow must require the configured endpoint');
 } finally {
  globalThis.fetch = savedFetch;
  if (savedSecret === undefined) delete process.env.ARCHIVE_SECRET;
  else process.env.ARCHIVE_SECRET = savedSecret;
+ if (savedEditionUrl === undefined) delete process.env.EDITION_URL;
+ else process.env.EDITION_URL = savedEditionUrl;
 }
 console.log('Archive authentication, fail-closed configuration, public reads, collector credentials and denied-write safety pass.');

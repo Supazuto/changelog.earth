@@ -25,7 +25,7 @@ export async function GET() {
      guid:{'@_isPermaLink':'true','#text':article.url},
      pubDate:new Date(article.date).toUTCString(),
      category:article.category,
-     description:`<p>${escapeHtml(article.originalTitle || article.title)}</p><p>${escapeHtml(article.summary || article.note)}</p><p>Source: ${escapeHtml(article.publisher)}</p>`,
+     description:`<p>${escapeHtml(article.note)}</p><p>Source: ${escapeHtml(article.publisher)}</p>`,
     })),
    },
   },
