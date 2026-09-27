@@ -4,11 +4,33 @@ The public app serves saved Thailand editions from [`data/thailand-editions.json
 
 ## Collecting stories
 
-Phase 1B has exactly two allowlisted sources in [`lib/rss-feeds.mjs`](../lib/rss-feeds.mjs): the Department of Rail Transport public-relations RSS feed as an official source and THE STANDARD news RSS feed as an independent reporting source. The conceptual roles are intentionally not a persisted taxonomy yet.
+The allowlist in [`lib/rss-feeds.mjs`](../lib/rss-feeds.mjs) contains the Department of Rail Transport public-relations RSS feed as an official source, THE STANDARD news RSS feed for independent reporting, Rocket Media Lab RSS for specialist data journalism, and Prachatai RSS for public-interest reporting. Source roles are documented here rather than persisted as a taxonomy.
 
 [`lib/news.mjs`](../lib/news.mjs) fetches only that list, accepts items from the last seven days, validates HTTP(S) links and publication dates, removes tracking parameters, and deduplicates normalised URLs and headlines. Feed results refresh after 15 minutes and may be reused for up to 24 hours during an outage.
 
-No HTML scraper or additional publisher is part of this phase. Source content is limited to the headline, a bounded plain-text excerpt, publisher, publication date and canonical URL. The excerpt is used only as untrusted generation context and is removed before archive persistence. Public story details show our patch wording, attribution and the source link, not publisher summaries or article bodies.
+No HTML scraper is used. Source content is limited to the headline, publisher, publication date, canonical URL and a bounded plain-text excerpt only when the source contract permits one. The excerpt is used only as untrusted generation context and is removed before archive persistence. Public story details show our patch wording, attribution and the source link, not publisher summaries or article bodies.
+
+### Rocket Media Lab source contract
+
+- **Name / publisher:** Rocket Media Lab / Rocket Media Lab.
+- **Role and value:** SPECIALIST / DATA / REPORTING. Data journalism can reveal changes in Thailand's economy, society, environment and public spending beyond the transport pilot.
+- **Discovery:** RSS at `https://rocketmedialab.co/feed/`. Thai titles, `pubDate` and direct article `link` fields were present in the audited feed; a sampled article link matched its page's canonical URL.
+- **Content use:** Keep the headline, publisher, date and link as discovery metadata. Use only the plain-text `description`, capped at 600 characters, as untrusted internal context. Do not use `content:encoded`, article bodies, images, graphics, embedded media or long excerpts. RSS availability grants no republication permission.
+- **Stored fields:** Normalized candidates hold the title, bounded summary, URL, ISO date, publisher, provider and category. After generation, the archive retains Thailand Changelog wording, original headline and provenance fields, but not the publisher summary or full content.
+- **Public fields:** Generated Thailand Changelog wording, publisher attribution, source URL, publication date and category. Public API, RSS and story details do not expose Rocket's description, original headline or article-like content.
+- **Failure behavior:** HTTP/unavailable, malformed XML and HTML responses make the source unavailable; a recent cached result may be labeled as cached during an outage. Missing/invalid links, missing/invalid dates and items older than seven days are discarded by normalization. No malformed item becomes a publishable candidate.
+- **Technical reliability / limits:** The audited RSS was valid XML with 10 dated items and fit the existing 2 MB feed limit. Publication cadence is low; data or analysis items are discovery leads, not verified event facts or automatic publication candidates.
+
+### Prachatai source contract
+
+- **Name / publisher:** Prachatai / ประชาไท.
+- **Role and value:** PUBLIC_INTEREST / REPORTING / DISCOVERY. Adds policy, society, rights, law and relevant political developments outside the transport pilot.
+- **Discovery:** RSS at `https://prachatai.com/rss.xml`. The audited feed supplied Thai titles, `pubDate` and direct article `link` fields.
+- **Content use:** Metadata only: title, publisher, date and direct article URL. Its escaped `description` contains article-body-like text, so the feed is marked `metadataOnly` and no description becomes candidate or generation context. Ignore `content:encoded`, article bodies, images, graphics and embedded media. RSS availability grants no republication permission.
+- **Stored fields:** Normalized candidates hold the title, empty summary, URL, ISO date, publisher, provider and category. After generation, the archive retains Thailand Changelog wording, original headline and provenance fields, but no Prachatai body text or description.
+- **Public fields:** Generated Thailand Changelog wording, publisher attribution, source URL, publication date and category. Public API, RSS and story details do not expose Prachatai descriptions or article bodies.
+- **Failure behavior:** HTTP/unavailable, malformed XML and HTML responses make the source unavailable; a recent cached result may be labeled as cached during an outage. Missing/invalid links, missing/invalid dates and items older than seven days are discarded by normalization.
+- **Technical reliability / limits:** The audited endpoint returned valid RSS/XML with dated direct links. Metadata-only discovery may provide too little context to verify an event; the headline alone must not be treated as verified facts.
 
 The [archive workflow](../.github/workflows/archive-editions.yml) is manual-only. It calls the explicitly configured `EDITION_URL` with an `Authorization: Bearer` header. `EDITION_URL` and `ARCHIVE_SECRET` are required; missing or invalid configuration fails before any source or AI call. A successful run writes only `data/thailand-editions.json`.
 
