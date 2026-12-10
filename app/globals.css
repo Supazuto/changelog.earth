@@ -183,3 +183,4 @@ body{letter-spacing:var(--letter-spacing)}
 .notfound-zero .ascii-thailand{width:clamp(110px,18vw,200px);height:clamp(150px,25vw,280px)}.notfound-zero .ascii-thailand pre{font-size:clamp(3.4px,.65vw,6.6px);line-height:.7}
 /* Patch sections (PRINCIPLES §14): "── ECONOMY ────" rules inside each day's terminal. */
 .patch-section+.patch-section{margin-top:10px}.patch-section-title{display:flex;align-items:center;gap:12px;margin:0 0 12px;font:500 11px/1 var(--theme-font-mono);letter-spacing:.12em;color:var(--muted-foreground)}.patch-section-title::before{content:"──"}.patch-section-title::after{content:"";flex:1;border-top:1px solid var(--border)}
+.patch-summary{margin:0 0 20px;font:12px/1.4 var(--theme-font-mono);color:var(--muted-foreground)}

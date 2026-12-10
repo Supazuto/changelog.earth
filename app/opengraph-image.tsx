@@ -8,7 +8,7 @@ export const size = {width:1200,height:630};
 export const contentType = "image/png";
 
 const lines:[string,string,string][] = [
- ["#85d6a1","[+ Added]","Patch notes for Thailand"],
+ ["#85d6a1","[+ Added]","Daily changes, short and sourced"],
  ["#80b9f3","[» Updated]","A source on every entry"],
  ["#e8b45f","[! Known Issue]","Still in early access"],
 ];
@@ -24,7 +24,7 @@ export default async function OpengraphImage() {
     {map.map((row,i)=><div key={i} style={{whiteSpace:"pre"}}>{row}</div>)}
    </div>
    <div style={{display:"flex",flexDirection:"column",flex:1}}>
-    <div style={{fontFamily:"Mono",fontSize:22,color:"#a3a3a3"}}>Thailand Changelog</div>
+    <div style={{fontFamily:"Mono",fontSize:22,color:"#a3a3a3"}}>Patch notes for Thailand</div>
     <div style={{display:"flex",flexDirection:"column",fontSize:92,lineHeight:.95,letterSpacing:"-0.06em",margin:"22px 0 34px"}}>
      <span>Thailand</span><span style={{color:"#a3a3a3"}}>Changelog</span>
     </div>
