@@ -4,10 +4,10 @@ import { usePathname } from "next/navigation";
 
 // Probes for admin panels, logins and leaked config are most of our 404 traffic, so answer them in kind.
 const knownIssues:[RegExp,string][] = [
- [/admin|dashboard|cpanel|phpmyadmin|manage/i, "Earth has no admin panel. Nobody is in charge, which explains a lot."],
- [/log-?in|sign-?in|sign-?up|auth|register|account|session|password/i, "Earth doesn't do accounts. You were signed in at birth."],
- [/\.php|\.env|\.git|wp-|config|backup|\.sql|secret/i, "No secrets here. Only planetary release notes."],
- [/test|staging|debug|dev\b|sandbox/i, "Earth has no test environment. Every change ships straight to production."],
+ [/admin|dashboard|cpanel|phpmyadmin|manage/i, "ที่นี่ไม่มีหน้า admin มีแต่ patch notes"],
+ [/log-?in|sign-?in|sign-?up|auth|register|account|session|password/i, "ที่นี่ไม่มีระบบบัญชี อ่านได้เลยไม่ต้องล็อกอิน"],
+ [/\.php|\.env|\.git|wp-|config|backup|\.sql|secret/i, "ไม่มีความลับที่นี่ มีแต่ patch notes"],
+ [/test|staging|debug|dev\b|sandbox/i, "ไม่มีเซิร์ฟเวอร์ทดสอบให้ลอง"],
 ];
 
 function suggestion(path:string) {
@@ -19,16 +19,16 @@ function suggestion(path:string) {
 export function NotFoundLog() {
  const pathname = usePathname() ?? "/";
  const path = pathname.length > 48 ? `${pathname.slice(0,47)}…` : pathname;
- const issue = knownIssues.find(([pattern]) => pattern.test(pathname))?.[1] ?? "This link went extinct before anyone could document it.";
+ const issue = knownIssues.find(([pattern]) => pattern.test(pathname))?.[1] ?? "ลิงก์นี้หายไปก่อนจะมีใครจดไว้";
  const match = suggestion(pathname);
- return <section className="terminal-window notfound-log" aria-label="What happened">
+ return <section className="terminal-window notfound-log" aria-label="เกิดอะไรขึ้น">
   <div className="terminal-titlebar"><div className="terminal-dots" aria-hidden="true"><i/><i/><i/></div><h2>404.log</h2><span className="terminal-shell">exit 404</span></div>
   <div className="terminal-body">
    <p className="notfound-prompt"><span aria-hidden="true">$</span> open <code>{path}</code></p>
-   <p className="patch-line" data-kind="Removed"><span>[- Removed]</span><span><code>{path}</code> isn&apos;t in any release of Earth</span></p>
+   <p className="patch-line" data-kind="Removed"><span>[- Removed]</span><span><code>{path}</code> ไม่อยู่ใน release ไหนของ Thailand Changelog</span></p>
    <p className="patch-line" data-kind="Known"><span>[! Known issue]</span><span>{issue}</span></p>
-   {match && <p className="patch-line" data-kind="Added"><span>[+ Added]</span><span>Did you mean <Link href={match.href}>{match.label}</Link>?</span></p>}
-   <p className="patch-line" data-kind="Fixed"><span>[* Fixed]</span><span>A route home: <Link href="/">changelog.earth</Link></span></p>
+   {match && <p className="patch-line" data-kind="Added"><span>[+ Added]</span><span>หมายถึง <Link href={match.href}>{match.label}</Link> หรือเปล่า?</span></p>}
+   <p className="patch-line" data-kind="Fixed"><span>[* Fixed]</span><span>ทางกลับหน้าแรก: <Link href="/">Thailand Changelog</Link></span></p>
    <p className="notfound-prompt notfound-cursor-line"><span aria-hidden="true">$</span> <i className="notfound-cursor" aria-hidden="true"/></p>
   </div>
  </section>;

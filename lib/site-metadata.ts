@@ -1,6 +1,9 @@
 // Next replaces a parent's `alternates`, `openGraph` and `twitter` objects wholesale,
 // so every page that sets one of them repeats these shared fields.
-export const rssAlternate = {"application/rss+xml":"https://www.changelog.earth/feed.xml"};
-export const sharedOpenGraph = {siteName:"changelog.earth",type:"website",locale:"en_GB"} as const;
+// shortcut: falls back to localhost until a production domain is chosen (docs/NOW.md, Later); set NEXT_PUBLIC_SITE_URL then.
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:5173";
+export const repoUrl = "https://github.com/Supazuto/changelog.earth";
+export const rssAlternate = {"application/rss+xml":`${siteUrl}/feed.xml`};
+export const sharedOpenGraph = {siteName:"Thailand Changelog",type:"website",locale:"th_TH"} as const;
 // A page that sets its own openGraph/twitter loses the inherited app/opengraph-image card, so it lists it here.
-export const shareImage = {url:"/opengraph-image",width:1200,height:630,type:"image/png",alt:"Earth's Changelog: planetary release notes, written like game patch notes"};
+export const shareImage = {url:"/opengraph-image",width:1200,height:630,type:"image/png",alt:"Thailand Changelog: เรื่องที่เปลี่ยนไปในไทย เขียนแบบ patch notes"};

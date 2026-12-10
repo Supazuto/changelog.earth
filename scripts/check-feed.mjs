@@ -27,7 +27,8 @@ try {
  const xml = await response.text();
  assert.equal(XMLValidator.validate(xml),true);
  const channel = parser.parse(xml).rss.channel;
- assert.equal(channel['atom:link']['@_href'],'https://www.changelog.earth/feed.xml');
+ assert.equal(channel['atom:link']['@_href'],'http://localhost:5173/feed.xml');
+assert.equal(channel.language,'th');
  assert.ok(channel.item.length<=100);
  assert.ok(!channel.item.some(item=>item.link==='https://example.org/excluded'));
  const item = channel.item[0];
@@ -36,7 +37,7 @@ try {
  assert.equal(item.guid['#text'],article.url);
  assert.equal(item.pubDate,'Thu, 01 Jan 2099 12:30:00 GMT');
  assert.ok(item.description.includes(article.note));
- assert.ok(item.description.includes('Source:'));
+ assert.ok(item.description.includes('ที่มา:'));
  assert.ok(!item.description.includes(article.originalTitle));
  assert.ok(!item.description.includes('script'));
  archive = [{...article,title:'Corrected title',titleRevision:2}];

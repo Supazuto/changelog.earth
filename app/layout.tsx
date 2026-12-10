@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { mono, sans } from "@/lib/fonts";
-import { rssAlternate, sharedOpenGraph } from "@/lib/site-metadata";
+import { mono, sans, thai } from "@/lib/fonts";
+import { rssAlternate, sharedOpenGraph, siteUrl } from "@/lib/site-metadata";
 import "./globals.css";
 
-const description = "New species. Balance changes. Unresolved bugs. An unofficial changelog for Earth.";
+const description = "เรื่องที่เปลี่ยนไปในไทย เขียนสั้นๆ แบบ patch notes เกม พร้อมลิงก์ที่มาทุกข้อ";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.changelog.earth"),
-  title: "changelog.earth | Planetary release notes",
+  metadataBase: new URL(siteUrl),
+  title: "Thailand Changelog | Patch notes for Thailand",
   description,
-  openGraph: { ...sharedOpenGraph, title: "Earth's Changelog", description },
-  twitter: { card: "summary_large_image", title: "Earth's Changelog", description },
+  openGraph: { ...sharedOpenGraph, title: "Thailand Changelog", description },
+  twitter: { card: "summary_large_image", title: "Thailand Changelog", description },
   alternates: { types: rssAlternate },
   icons: {
     icon: "/favicon.svg",
@@ -25,7 +25,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`dark ${mono.variable} ${sans.variable}`}>
+    <html lang="th" className={`dark ${mono.variable} ${sans.variable} ${thai.variable}`}>
       <body className="antialiased">
         {children}
         {process.env.NEXT_PUBLIC_TRACWELL_PROJECT_KEY && (

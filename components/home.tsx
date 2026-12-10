@@ -4,17 +4,20 @@ import { motion, useReducedMotion } from "motion/react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import Share03Icon from "@hugeicons/core-free-icons/Share03Icon";
 import { HeroTitle, HeroStars } from "@/components/particle-text";
-import { AsciiEarth } from "@/components/ascii-earth";
+import { AsciiThailand } from "@/components/ascii-thailand";
 import { StoryInfo, Sources } from "@/components/news-details";
 import { PAGE_SIZE, type PublicStory } from "@/lib/public-story.mjs";
+import { repoUrl, siteUrl } from "@/lib/site-metadata";
 
 import { Button } from "@/components/ui/button";
 
 type Article = PublicStory;
 type News = {articles:Article[]};
-const shareUrl = 'https://twitter.com/intent/tweet?' + new URLSearchParams({text:"Earth has patch notes. Discoveries, good news and small upgrades, written like game updates.",url:'https://www.changelog.earth'}).toString();
+const shareUrl = 'https://twitter.com/intent/tweet?' + new URLSearchParams({text:"ประเทศไทยมี patch notes แล้ว อัปเดตสั้นๆ พร้อมที่มาให้กดเช็กเอง",url:siteUrl}).toString();
 const patchSymbols:Record<string,string>={Added:'+',Unlocked:'+',Updated:'~',Buffed:'↑',Nerfed:'↓',Removed:'-',Changed:'~',Improved:'~',Fixed:'*',Patched:'*'};
-const dayFormat = new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const dayFormat = new Intl.DateTimeFormat('th-TH',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+// Patch numbers use the Buddhist-era year, like the dates above them: 2026-09-18 → v2569.09.18.
+const patchVersion = (day:string) => `v${Number(day.slice(0,4))+543}${day.slice(4).replaceAll('-','.')}`;
 // Object.groupBy needs Safari 17.4 / Chrome 117, newer than Next's browser targets, and Next doesn't polyfill it.
 function groupByDay(list:Article[]){const days=new Map<string,Article[]>();for(const a of list){const d=a.date.slice(0,10);const g=days.get(d);if(g)g.push(a);else days.set(d,[a]);}return days;}
 // The navbar is a server component (it fetches the GitHub star count), so the page passes it in.
@@ -43,11 +46,11 @@ export default function Home({news,total:initialTotal,navbar}:{news:News;total:n
  }
  return <div className="site-shell">
   {navbar}
-  <main><section className="intro"><HeroStars/><div className="planet-panel"><AsciiEarth/></div><div className="intro-copy"><HeroTitle/><a className="github-pill hero-share" href={shareUrl} target="_blank" rel="noopener noreferrer" aria-label="Share changelog.earth on X (opens a new tab)"><HugeiconsIcon icon={Share03Icon} size={16} aria-hidden="true"/>Share on X</a></div></section>
+  <main><section className="intro"><HeroStars/><div className="planet-panel"><AsciiThailand/></div><div className="intro-copy"><HeroTitle/><a className="github-pill hero-share" href={shareUrl} target="_blank" rel="noopener noreferrer" aria-label="แชร์ Thailand Changelog บน X (เปิดแท็บใหม่)"><HugeiconsIcon icon={Share03Icon} size={16} aria-hidden="true"/>แชร์บน X</a></div></section>
   <section aria-label="Patch notes" id="releases">
-  <div>{[...groups].sort(([a],[b])=>b.localeCompare(a)).map(([day,articles],index)=><motion.section initial={false} whileInView={reducedMotion === false ? {opacity:[.65,1],y:[24,0],scale:[.98,1],filter:["blur(4px)","blur(0px)"]} : {opacity:1,y:0,scale:1,filter:"none"}} viewport={{once:true,amount:.12}} transition={{duration:.55,delay:Math.min(index * .08,.24),ease:[.16,1,.3,1]}} className="terminal-window news-day" key={day} aria-labelledby={`date-${day}`}><div className="terminal-titlebar"><div className="terminal-dots" aria-hidden="true"><i/><i/><i/></div><h2 id={`date-${day}`}><time dateTime={day}>{dayFormat.format(new Date(day+'T12:00:00Z'))}</time></h2><span className="terminal-shell">v{day.replaceAll('-','.')}</span></div><div className="terminal-body"><div className="release">{articles.map(article=><article className="news-entry patch-entry" key={article.url}><p className="patch-line" data-kind={article.kind}><a href={article.url} target="_blank" rel="noreferrer" title={`Source: ${article.publisher}`}><span>[{patchSymbols[article.kind] ?? '~'} {article.kind}] </span>{article.title.replace(/[.!?]$/, '')}</a><StoryInfo article={article}/></p></article>)}</div></div></motion.section>)}</div>
+  <div>{[...groups].sort(([a],[b])=>b.localeCompare(a)).map(([day,articles],index)=><motion.section initial={false} whileInView={reducedMotion === false ? {opacity:[.65,1],y:[24,0],scale:[.98,1],filter:["blur(4px)","blur(0px)"]} : {opacity:1,y:0,scale:1,filter:"none"}} viewport={{once:true,amount:.12}} transition={{duration:.55,delay:Math.min(index * .08,.24),ease:[.16,1,.3,1]}} className="terminal-window news-day" key={day} aria-labelledby={`date-${day}`}><div className="terminal-titlebar"><div className="terminal-dots" aria-hidden="true"><i/><i/><i/></div><h2 id={`date-${day}`}><time dateTime={day}>{dayFormat.format(new Date(day+'T12:00:00Z'))}</time></h2><span className="terminal-shell">{patchVersion(day)}</span></div><div className="terminal-body"><div className="release">{articles.map(article=><article className="news-entry patch-entry" key={article.url}><p className="patch-line" data-kind={article.kind}><a href={article.url} target="_blank" rel="noreferrer" title={`ที่มา: ${article.publisher}`}><span>[{patchSymbols[article.kind] ?? '~'} {article.kind}] </span>{article.title.replace(/[.!?]$/, '')}</a><StoryInfo article={article}/></p></article>)}</div></div></motion.section>)}</div>
   <Sources/>
-  {remaining > 0 && <div className="show-more"><Button variant="outline" disabled={loading} onClick={showMore}>{loading ? 'Loading older stories…' : `Show more stories (${remaining} remaining)`}</Button></div>}
+  {remaining > 0 && <div className="show-more"><Button variant="outline" disabled={loading} onClick={showMore}>{loading ? 'กำลังโหลด…' : `ดูเพิ่ม (เหลืออีก ${remaining} เรื่อง)`}</Button></div>}
   </section>
-  </main><footer className="site-footer">Created with <span aria-label="love">{'<3'}</span> by <a href="https://alex.codes">alex.codes</a></footer></div>;
+  </main><footer className="site-footer">ทำโดย <a href={repoUrl}>Supazuto</a> · ต่อยอดจาก <a href="https://github.com/byalex33/changelog.earth">changelog.earth</a> ของ <a href="https://alex.codes">Alex</a></footer></div>;
 }

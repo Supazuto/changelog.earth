@@ -15,7 +15,7 @@ The lasting rules live in [PRINCIPLES.md](PRINCIPLES.md) and always apply.
 
 ## Now
 
-1. **Commit the pending public-presentation work.** This is the ASCII Thailand mark, Thai date display and the presentation tweaks sitting uncommitted since 2026-09-27.
+1. **Rebuild the UI from upstream with a thin Thai layer** (branch `feat/thai-ui`, replaces the parked `wip/ui-2026-09` work): upstream UI, IBM Plex Sans Thai, Thai copy and sources, ASCII Thailand.
    Done when: the checks pass, and the work is committed in reviewable commits.
 2. **Thai patch notes presentation.** Apply the [approved design](superpowers/specs/2026-12-10-thai-patch-notes-design.md): the new labels (Pending, Known Issue, `»` for Updated), the two title gates, category sections, the `THAILAND · PATCH 2569.12.10` header.
    Done when: the homepage matches the design's layout, and a check covers the Pending-qualifier gate, the Buffed/Nerfed-number gate and the section order.

@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "@/components/navbar";
 import { nothing } from "@/lib/fonts";
-import { rssAlternate, shareImage, sharedOpenGraph } from "@/lib/site-metadata";
+import { repoUrl, rssAlternate, shareImage, sharedOpenGraph } from "@/lib/site-metadata";
 
-const title = "About Us | changelog.earth";
-const description = "Why we made Earth's unofficial patch notes.";
+const title = "About | Thailand Changelog";
+const description = "ทำไมถึงทำ patch notes ให้ประเทศไทย";
 export const metadata: Metadata = {
  title,
  description,
@@ -18,11 +18,11 @@ export default function AboutPage() {
  return <div className="site-shell">
   <Navbar/>
   <main className="about-page">
-   <h1 className={nothing.className}>About Us</h1>
-   <p className="about-lead">We made changelog.earth to keep track of the good things that are easy to miss in the news. A new species or a restored habitat deserves a moment of attention.</p>
-   <p>Game patch notes felt like a fun way to tell those stories. So we gave Earth a changelog, with a few real updates each day and links to the reporting behind them.</p>
-   <p>Created by <a href="https://alex.codes">Alex</a>. The code is open on <a href="https://github.com/byalex33/changelog.earth" target="_blank" rel="noreferrer">GitHub</a>.</p>
-   <Link className="github-pill" href="/">Back to the patch notes ↗</Link>
+   <h1 className={nothing.className}>About</h1>
+   <p className="about-lead">Thailand Changelog เก็บเรื่องที่เปลี่ยนไปในไทยแต่ละวัน แล้วเขียนสั้นๆ แบบ patch notes ของเกม</p>
+   <p>ทุกข้อมีลิงก์ไปข่าวต้นทาง กดปุ่ม <i>i</i> เพื่อดูว่าใครรายงานและรายงานเมื่อไหร่ แล้วไปอ่านต่อเองได้ เราไม่เขียนข่าวเอง และไม่เชียร์ฝ่ายไหน</p>
+   <p>ต่อยอดจาก <a href="https://github.com/byalex33/changelog.earth" target="_blank" rel="noreferrer">changelog.earth</a> ของ <a href="https://alex.codes">Alex</a> โค้ดเปิดอยู่บน <a href={repoUrl} target="_blank" rel="noreferrer">GitHub</a></p>
+   <Link className="github-pill" href="/">← กลับไป Patch notes</Link>
   </main>
  </div>;
 }

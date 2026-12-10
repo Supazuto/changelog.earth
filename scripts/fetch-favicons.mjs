@@ -2,15 +2,13 @@
 // Run after adding feeds or publishers: node scripts/fetch-favicons.mjs. Existing files are kept.
 import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { rssFeeds } from '../lib/rss-feeds.mjs';
-import { isPublishedWorldwide } from '../lib/editorial-policy.mjs';
+import { isPublishedThailand } from '../lib/editorial-policy.mjs';
 
 const dir = new URL('../public/favicons/',import.meta.url);
-const archive = JSON.parse(await readFile(new URL('../data/editions.json',import.meta.url),'utf8'));
+const archive = JSON.parse(await readFile(new URL('../data/thailand-editions.json',import.meta.url),'utf8'));
 const hosts = new Set([
  ...rssFeeds.map(feed=>new URL(feed.url).hostname),
- // Site links the Sources modal uses instead of feed hosts, plus Spaceflight News.
- 'bbc.com','www.bbc.com','news.sky.com','thespacedevs.com',
- ...archive.filter(isPublishedWorldwide).map(story=>new URL(story.url).hostname),
+ ...archive.filter(isPublishedThailand).map(story=>new URL(story.url).hostname),
 ]);
 await mkdir(dir,{recursive:true});
 let saved = 0;

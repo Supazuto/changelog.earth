@@ -4,7 +4,8 @@ import { getPublishedChangelog } from '../../lib/published-changelog.mjs';
 export const dynamic = 'force-static';
 export const revalidate = 900;
 
-const site = 'https://www.changelog.earth';
+// shortcut: localhost until a production domain is chosen (docs/NOW.md, Later).
+const site = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:5173';
 const escapeHtml = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
 export async function GET() {
@@ -14,10 +15,10 @@ export async function GET() {
   rss: {
    '@_version':'2.0', '@_xmlns:atom':'http://www.w3.org/2005/Atom',
    channel: {
-    title:"changelog.earth | Earth's patch notes",
+    title:'Thailand Changelog | Patch notes for Thailand',
     link:site,
-    description:'Discoveries, good news and small upgrades, written like game updates.',
-    language:'en',
+    description:'เรื่องที่เปลี่ยนไปในไทย เขียนสั้นๆ แบบ patch notes เกม พร้อมลิงก์ที่มาทุกข้อ',
+    language:'th',
     'atom:link':{'@_href':`${site}/feed.xml`,'@_rel':'self','@_type':'application/rss+xml'},
     item:articles.slice(0,100).map(article => ({
      title:`[${article.kind}] ${article.title}`,
@@ -25,7 +26,7 @@ export async function GET() {
      guid:{'@_isPermaLink':'true','#text':article.url},
      pubDate:new Date(article.date).toUTCString(),
      category:article.category,
-     description:`<p>${escapeHtml(article.note)}</p><p>Source: ${escapeHtml(article.publisher)}</p>`,
+     description:`<p>${escapeHtml(article.note)}</p><p>ที่มา: ${escapeHtml(article.publisher)}</p>`,
     })),
    },
   },

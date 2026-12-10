@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "@/lib/site-metadata";
 
 export default function sitemap(): MetadataRoute.Sitemap {
  return [
-  {url:"https://www.changelog.earth",changeFrequency:"daily",priority:1},
-  {url:"https://www.changelog.earth/about",changeFrequency:"yearly",priority:.5},
+  {url:siteUrl,changeFrequency:"daily",priority:1},
+  {url:`${siteUrl}/about`,changeFrequency:"yearly",priority:.5},
  ];
 }
