@@ -26,7 +26,7 @@ await assert.rejects(malformed(news,{...options,strict:true,fetcher:async()=>Res
 console.log('One Thailand AI pass, source preservation, saved rejection reuse, coalescing and outage safety pass.');
 
 const busy=Array.from({length:30},(_,i)=>({...news.articles[0],title:`กรมราง รายงาน โครงการ ${i}`,url:`https://example.org/busy-${i}`,date:`2026-09-23T15:${String(59-i).padStart(2,'0')}:00Z`,publisher:'กรมราง',provider:i%2?'DRT A':'DRT B'}));
-const varied=['สาธารณสุข','สิ่งแวดล้อม','พลังงาน'].map((publisher,i)=>({...news.articles[0],title:`หน่วยงาน รายงาน ความคืบหน้า ${publisher}`,url:`https://example.org/varied-${i}`,date:'2026-09-23T09:00:00Z',publisher,category:publisher}));
+const varied=['สาธารณสุข','สิ่งแวดล้อม','พลังงาน'].map((publisher,i)=>({...news.articles[0],title:`หน่วยงาน รายงาน ความคืบหน้า ${publisher} ${i+1}0%`,url:`https://example.org/varied-${i}`,date:'2026-09-23T09:00:00Z',publisher,category:publisher}));
 const older={...varied[0],url:'https://example.org/older',date:'2026-09-22T23:00:00Z'};
 const pool=[...busy,...varied,older],selected=selectCandidates(pool);
 assert.equal(selected.length,24);assert.deepEqual(selected.slice(0,4),[busy[0],...varied]);assert.equal(selected[4],busy[1]);assert(!selected.includes(older));assert.equal(pool[1],busy[1]);assert.deepEqual(selectCandidates([older,...varied]),[...varied,older]);

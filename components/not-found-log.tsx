@@ -26,7 +26,7 @@ export function NotFoundLog() {
   <div className="terminal-body">
    <p className="notfound-prompt"><span aria-hidden="true">$</span> open <code>{path}</code></p>
    <p className="patch-line" data-kind="Removed"><span>[- Removed]</span><span><code>{path}</code> ไม่อยู่ใน release ไหนของ Thailand Changelog</span></p>
-   <p className="patch-line" data-kind="Known"><span>[! Known issue]</span><span>{issue}</span></p>
+   <p className="patch-line" data-kind="Known Issue"><span>[! Known Issue]</span><span>{issue}</span></p>
    {match && <p className="patch-line" data-kind="Added"><span>[+ Added]</span><span>หมายถึง <Link href={match.href}>{match.label}</Link> หรือเปล่า?</span></p>}
    <p className="patch-line" data-kind="Fixed"><span>[* Fixed]</span><span>ทางกลับหน้าแรก: <Link href="/">Thailand Changelog</Link></span></p>
    <p className="notfound-prompt notfound-cursor-line"><span aria-hidden="true">$</span> <i className="notfound-cursor" aria-hidden="true"/></p>

@@ -14,7 +14,7 @@ const { GET } = await import(asModule(stripTypeScriptTypes(source)
  .replace('@/lib/public-story.mjs',new URL('../lib/public-story.mjs',import.meta.url).href)));
 const savedSecret = process.env.ARCHIVE_SECRET, savedEditionUrl = process.env.EDITION_URL, savedFetch = globalThis.fetch;
 const secret = 'collector-test-secret';
-const publicKeys = ['date','dateLabel','kind','originalTitle','publisher','summary','title','url'];
+const publicKeys = ['category','date','dateLabel','kind','originalTitle','publisher','summary','title','url'];
 const request = (query,authorization) => new Request(`https://example.org/api/news${query}`,{headers:authorization ? {Authorization:authorization} : {}});
 try {
  for (const configured of [undefined,'',secret]) {
