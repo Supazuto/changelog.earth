@@ -32,7 +32,7 @@ Create a branch for your change and follow the patterns in the files you edit. B
 
 ## Check your changes
 
-Run `npm run lint` for code changes and the checks relevant to your change:
+Run `npm run lint` and `npm run check` (all checks below except page caching; CI runs both on every PR). To run one area:
 
 | Area | Commands |
 | --- | --- |

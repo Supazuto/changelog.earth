@@ -1,3 +1,5 @@
+> **Archived 2026-12-10.** Replaced by [../NOW.md](../NOW.md) (priorities) and [../PRINCIPLES.md](../PRINCIPLES.md) (lasting rules). Kept for history; do not follow its phase gates.
+
 # Thailand Changelog — Project Roadmap & Scope Contract
 
 ## 1. Project Identity
