@@ -4,8 +4,8 @@ import { getPublishedChangelog } from '../../lib/published-changelog.mjs';
 export const dynamic = 'force-static';
 export const revalidate = 900;
 
-// shortcut: localhost until a production domain is chosen (docs/NOW.md, Later).
-const site = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:5173';
+// Same fallback as lib/site-metadata.ts; this file stays plain JS so the feed check can import it.
+const site = process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.NEXT_PUBLIC_VERCEL_URL ? `https://${process.env.NEXT_PUBLIC_VERCEL_URL}` : 'http://localhost:5173');
 const escapeHtml = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
 export async function GET() {
